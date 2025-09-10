@@ -1,0 +1,196 @@
+body {
+    background-color: #fce4ec; /* Fallback color if image doesn't load */
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    color: #333;
+    text-align: center;
+    padding-top: 50px;
+    
+    /* NEW: Use your image as the background */
+    background-image: url('background_pattern.jpg'); 
+    background-repeat: repeat;
+    background-size: contain; 
+    background-attachment: fixed; 
+    
+    transition: background-color 2s ease-in-out;
+}
+
+.countdown-container, .quote-container, .letter-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 3em;
+    color: #e91e63;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#countdown span {
+    font-size: 3.5em;
+    font-weight: bold;
+    color: #d81b60;
+    margin: 0 15px;
+}
+
+#message {
+    font-size: 2.5em;
+    margin-top: 30px;
+    color: #28a745;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 1.5em;
+    color: #e91e63;
+    border-bottom: 2px solid #e91e63;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#quote-text {
+    font-style: italic;
+    font-size: 1.2em;
+    color: #555;
+}
+
+.letter-container h2 {
+    font-size: 2em;
+    text-align: center;
+}
+
+.my-photo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    display: block;
+}
+
+/* NEW: Falling Hearts Animation */
+.falling-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.falling-hearts::before {
+    content: "❤️"; /* Changed to a single heart emoji */
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 30px;
+    animation: fall 15s linear infinite;
+    color: #800020; /* Burgundy color */
+    /* You could also use #c40233 for a Red Velvet-like color */
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px) translateX(var(--x-start)); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(100vh) translateX(var(--x-end)); opacity: 0; }
+}
+
+/* NEW: This part will create multiple falling hearts */
+.falling-hearts > div {
+    position: absolute;
+    top: -50px; /* Start above the screen */
+    animation: fall var(--duration) linear infinite;
+    font-size: var(--size);
+    color: #800020; /* Burgundy color for individual hearts */
+}
+
+
+/* Interactive Love Note Styling */
+.love-notes-container {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: -20px;
+}
+
+.love-note-trigger {
+    font-size: 2.5em;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: transform 0.2s;
+}
+
+.love-note-trigger:hover {
+    transform: scale(1.2);
+}
+
+#love-note-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #e91e63;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    z-index: 2000;
+}
+
+#love-note-popup.hidden {
+    display: none;
+}
+
+#popup-text {
+    font-size: 1.4em;
+    font-style: italic;
+    color: #e91e63;
+    margin-bottom: 20px;
+}
+
+#close-popup {
+    background-color: #d81b60;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+/* Popping Heart Styling and Animation */
+.popping-heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background-color: #e91e63;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: popAndFade 2s forwards;
+    z-index: 1000;
+}
+
+@keyframes popAndFade {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
